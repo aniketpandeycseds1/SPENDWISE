@@ -1,0 +1,32 @@
+import api from './api';
+
+export const authService = {
+  register: async (payload) => {
+    const { data } = await api.post('/auth/register', payload);
+    return data;
+  },
+  login: async (payload) => {
+    const { data } = await api.post('/auth/login', payload);
+    return data;
+  },
+  demoLogin: async () => {
+    const { data } = await api.post('/auth/demo');
+    return data;
+  },
+  resetDemoData: async () => {
+    const { data } = await api.post('/auth/demo/reset');
+    return data;
+  },
+  getProfile: async () => {
+    const { data } = await api.get('/auth/profile');
+    return data;
+  },
+  updateProfile: async (payload) => {
+    const { data } = await api.put('/auth/profile', payload);
+    return data;
+  },
+  changePassword: async (payload) => {
+    const { data } = await api.put('/auth/password', payload);
+    return data;
+  },
+};
