@@ -1,0 +1,16 @@
+const { EventEmitter } = require('events');
+
+class Button extends EventEmitter {}
+
+const button = new Button();
+
+button.on('click', () => {
+    console.log('Button was clicked!');
+});
+
+button.on('mouseover', () => {
+    console.log('Mouse over the button!');
+});
+
+button.emit('click');
+button.emit('mouseover');
